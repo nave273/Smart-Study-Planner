@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h2 class="text-center mb-4">About Smart Study Planner</h2>
+    <p class="text-center">
+      Smart Study Planner is a Flask-based web application for students.
+      It helps students organize daily study tasks, manage deadlines,
+      track progress, and receive email reminders.
+    </p>
+
+    <div class="row mt-4 g-4">
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">Task Management</h5>
+            <p class="card-text">Add, update, complete, and delete study tasks easily.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">Progress Tracking</h5>
+            <p class="card-text">View pending tasks, completed tasks, and progress percentage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">Email Reminder</h5>
+            <p class="card-text">Send reminder emails for pending study tasks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

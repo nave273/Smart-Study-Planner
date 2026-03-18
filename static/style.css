@@ -1,0 +1,42 @@
+body {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.hero-box {
+    background: white;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card {
+    border: none;
+    border-radius: 16px;
+}
+
+.form-box {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+.table {
+    background: white;
+}
+
+.progress {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.btn {
+    border-radius: 10px;
+}

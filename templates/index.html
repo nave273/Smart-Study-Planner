@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5">
+
+  <div class="hero-box text-center mb-4">
+    <h1 class="display-5 fw-bold">Smart Study Planner</h1>
+    <p class="lead">Plan your study, track your progress, and stay consistent.</p>
+  </div>
+
+  {% if session.get('user_id') %}
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center shadow">
+        <div class="card-body">
+          <h5>Total Tasks</h5>
+          <h2>{{ total_tasks }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center shadow">
+        <div class="card-body">
+          <h5>Completed</h5>
+          <h2>{{ completed_tasks }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center shadow">
+        <div class="card-body">
+          <h5>Pending</h5>
+          <h2>{{ pending_tasks }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center shadow">
+        <div class="card-body">
+          <h5>Progress</h5>
+          <h2>{{ progress }}%</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress mb-4" style="height: 25px;">
+    <div class="progress-bar progress-bar-striped progress-bar-animated"
+         role="progressbar"
+         style="width: {{ progress }}%;">
+      {{ progress }}%
+    </div>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h3 class="mb-3">Add New Study Task</h3>
+
+      <form action="/addtask" method="POST">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <input type="text" name="task_name" class="form-control" placeholder="Enter task name" required>
+          </div>
+          <div class="col-md-3 mb-3">
+            <input type="text" name="subject" class="form-control" placeholder="Enter subject" required>
+          </div>
+          <div class="col-md-3 mb-3">
+            <input type="date" name="deadline" class="form-control" required>
+          </div>
+          <div class="col-md-2 mb-3">
+            <button class="btn btn-success w-100">Add Task</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h3 class="mb-3">Today's Study Tasks</h3>
+
+      {% if today_tasks %}
+        <ul class="list-group">
+          {% for task in today_tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>
+                <strong>{{ task.task_name }}</strong> - {{ task.subject }}
+              </span>
+              <span class="badge bg-primary">{{ task.status }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">No tasks for today.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-body">
+      <h3 class="mb-3">All Study Tasks</h3>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Task Name</th>
+              <th>Subject</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for task in tasks %}
+            <tr>
+              <td>{{ task.id }}</td>
+              <td>{{ task.task_name }}</td>
+              <td>{{ task.subject }}</td>
+              <td>{{ task.deadline }}</td>
+              <td>
+                {% if task.status == "Completed" %}
+                  <span class="badge bg-success">Completed</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+              </td>
+              <td>
+                <a href="/complete/{{ task.id }}" class="btn btn-success btn-sm">Done</a>
+                <a href="/update_task/{{ task.id }}" class="btn btn-primary btn-sm">Update</a>
+                <a href="/delete_task/{{ task.id }}" class="btn btn-danger btn-sm">Delete</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if not tasks %}
+        <p class="text-muted mt-3 mb-0">No tasks added yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% else %}
+
+  <div class="text-center mt-5">
+    <h2>Welcome to Smart Study Planner</h2>
+    <p class="lead">Register or login to manage your study tasks.</p>
+    <a href="/register" class="btn btn-primary btn-lg me-2">Register</a>
+    <a href="/login" class="btn btn-outline-dark btn-lg">Login</a>
+  </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}
